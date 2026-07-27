@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You Heart</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body> 
+<div> 
+    <a href="lo.gif"class="love-link">
+        love💖
+    </a>
+</div>
+
+
+<div class="heart-container">
+
+    <!-- The words will be created by JavaScript -->
+    <div id="heart"></div>
+   
+
+</div>
+
+
+<script>
+const heart = document.getElementById("heart");
+
+const count = 260;
+
+function createHeart() {
+
+    // Remove previous heart
+    heart.innerHTML = "";
+
+    for (let i = 0; i < count; i++) {
+
+        const t = Math.PI * 2 * i / count;
+
+        const x = 16 * Math.pow(Math.sin(t), 3);
+
+        const y =
+            13 * Math.cos(t)
+            - 5 * Math.cos(2 * t)
+            - 2 * Math.cos(3 * t)
+            - Math.cos(4 * t);
+
+        const span = document.createElement("span");
+
+        span.className = "love";
+
+        span.innerText = "I love you";
+
+        span.style.left = (x * 18) + "px";
+        span.style.top = (-y * 18) + "px";
+
+        span.style.transform =
+            `translate(-50%,-50%) rotate(${t * 180 / Math.PI - 90}deg)`;
+
+        span.style.animationDelay = `${i * 20}ms`;
+
+        heart.appendChild(span);
+    }
+}
+
+// First time
+createHeart();
+
+// Repeat forever
+setInterval(createHeart, 6000);
+</script>
+
+</body>
+</html>
